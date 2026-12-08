@@ -1,0 +1,35 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Biblioteca</title>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+  
+  {% block css %}
+  {% endblock %}
+</head>
+
+<body>
+  <header class="site-header">
+    <H1>HEADER - MINI BIBLIOTECA</H1>
+  </header>
+
+
+  {% block main %}
+
+  {% endblock %}  
+
+  <footer class="site-footer">
+      <div class="footer-bottom">
+        <span>© 2026 MINI BIBLIOTECA. Todos os direitos reservados.</span>
+        <span>Feito GERALDO.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

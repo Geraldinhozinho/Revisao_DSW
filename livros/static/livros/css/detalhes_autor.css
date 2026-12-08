@@ -1,0 +1,33 @@
+
+
+
+
+#h1-m{
+    text-align: center;
+    color: rgb(78, 70, 70);
+}
+
+.h2-m{
+    color: rgb(78, 70, 70);
+    margin-left: 10px;
+}
+
+.div_b{
+    display: flex;
+    align-items: center;
+}
+
+.botton{
+    background-color: #939090;
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 60px;
+    border-radius: 4px;
+    margin: auto;
+}
+
+
+.botton:hover{
+    background-color: #939090e2;
+}
+

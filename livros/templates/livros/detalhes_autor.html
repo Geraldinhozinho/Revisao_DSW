@@ -1,0 +1,29 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'livros/css/detalhes_autor.css' %}">
+{% endblock %}
+
+
+
+{% block main %}
+    <h1 id='h1-m'> DETALHES DO AUTOR</h1>
+
+    <h2 class='h2-m' >NOME: {{ detalhes.nome }} </h2>
+    <h2 class='h2-m' >NACIONALIDADE: {{ detalhes.nacionalidade }} </h2>
+
+    <h1 id='h1-m'> LIVROS DO AUTOR</h1>
+
+    {% for livros_autor in detalhes.livros.all %}
+        <ul>
+            <li>{{ livros_autor.titulo }}</li>
+        </ul>
+    {% endfor %}
+        <div class="div_b">
+            <a class="botton" href="{% url 'livros:listar_livros' %}"> Voltar </a>
+        </div>
+
+{% endblock %}

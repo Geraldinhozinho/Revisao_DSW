@@ -1,0 +1,33 @@
+
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'livros/css/listar_livros.css' %}">
+{% endblock %}
+
+
+
+
+{% block main %}
+
+    <h1 id='h1-m' >LISTANDO LIVROS</h1>
+
+    {% for meus_livros in livros %}
+        <ul>
+            <li><a href="{% url 'livros:detalhes_autor' meus_livros.autor.id %}">{{ meus_livros.autor }}</a> - <strong>{{ meus_livros.titulo }}</strong> - 
+            
+            {% for categorias in meus_livros.categorias.all %}
+                {{categorias.nome}}
+                {% if not forloop.last %},
+                {% endif %}
+            {% endfor %}
+            
+            
+            </li>
+        </ul>
+    {% endfor %}
+
+{% endblock %}
