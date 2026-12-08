@@ -135,10 +135,13 @@ for dados in livros_dados:
         titulo=dados['titulo'],
         defaults={
             'ano_publicacao': dados['ano'],
-            'autor': autores[dados['autor']],
             'disponivel': dados['disponivel']
         }
     )
+
+    livro.autor.set([
+        autores[dados['autor']]
+    ])
 
     livro.categorias.set([
         categorias[nome]

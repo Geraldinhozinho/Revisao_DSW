@@ -9,7 +9,7 @@ class Livro(models.Model):
     ano_publicacao = models.IntegerField()
     disponivel = models.BooleanField(default=True)
     
-    autor = models.ForeignKey('Autor', on_delete=models.PROTECT, related_name= 'livros')
+    autor = models.ManyToManyField('Autor', related_name= 'livros')
     categorias = models.ManyToManyField('Categoria', related_name='livros_categoria', blank=True)
      
     class Meta:

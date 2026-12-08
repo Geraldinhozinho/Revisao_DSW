@@ -17,13 +17,19 @@
 
     {% for meus_livros in livros %}
         <ul>
-            <li><a href="{% url 'livros:detalhes_autor' meus_livros.autor.id %}">{{ meus_livros.autor }}</a> - <strong>{{ meus_livros.titulo }}</strong> - 
+            <li>
+                {% for autores_livros in meus_livros.autor.all%}
+                    <a href="{% url 'livros:detalhes_autor' autores_livros.id %}">{{ autores_livros.nome }}</a>
+                {% endfor %}
+                
+
+                 - <strong>{{ meus_livros.titulo }}</strong> - 
             
-            {% for categorias in meus_livros.categorias.all %}
-                {{categorias.nome}}
-                {% if not forloop.last %},
-                {% endif %}
-            {% endfor %}
+                {% for categorias in meus_livros.categorias.all %}
+                    {{categorias.nome}}
+                    {% if not forloop.last %},
+                    {% endif %}
+                {% endfor %}
             
             
             </li>
