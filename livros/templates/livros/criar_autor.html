@@ -1,0 +1,40 @@
+
+
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'livros/css/criar_autor.css' %}">
+{% endblock %}
+
+{% block main %}
+
+    <form class="forms" method='POST'>
+        <div class="div_forms"  >
+             {% csrf_token %}
+
+            <label for="nome">Nome do autor <span>*</span>:</label>
+            <input type="text" name="nome" id="nome">
+
+
+            <label for="nacionalidade">Nacionalidade do autor :</label>
+            <input type="text" name="nacionalidade" id="nacionalidade">
+
+
+
+            <button class="botton-enviar" type='submit'  >Cadastrar</button>
+        </div>
+    </form>
+
+    <div class="div_b">
+        <a class="botton" href="{% url 'livros:listar_livros' %}"> Voltar </a>
+    </div>
+{% endblock %}
+
+
+
+
+
+

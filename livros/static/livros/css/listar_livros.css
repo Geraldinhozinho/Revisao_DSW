@@ -7,3 +7,21 @@
     color: rgb(78, 70, 70);
 }
 
+.div_b{
+    display: flex;
+    align-items: center;
+}
+
+.botton{
+    background-color: #939090;
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 60px;
+    border-radius: 4px;
+    margin: auto;
+}
+
+
+.botton:hover{
+    background-color: #939090e2;
+}

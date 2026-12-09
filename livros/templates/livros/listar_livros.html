@@ -30,9 +30,20 @@
                     {% if not forloop.last %},
                     {% endif %}
                 {% endfor %}
-            
-            
             </li>
+        </ul>
+    {% endfor %}
+
+    <h1 id='h1-m' >LISTANDO LIVROS</h1>
+
+
+    <div class="div_b">
+        <a class="botton" href="{% url 'livros:criar_autor' %}"> CADASTRAR NOVO AUTOR </a>
+    </div>
+
+    {% for autores_livros in autores %}
+        <ul>
+            <li>{{ autores_livros.nome }}</li>
         </ul>
     {% endfor %}
 
