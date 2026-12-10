@@ -12,6 +12,19 @@
     align-items: center;
 }
 
+.botton_edit{
+    background-color: #939090;
+    text-decoration: none;
+    color: #fff;
+    padding: 2px 30px;
+    border-radius: 4px;
+    margin: auto;
+}
+
+
+.botton_edit:hover{
+    background-color: #939090e2;
+}
 .botton{
     background-color: #939090;
     text-decoration: none;
