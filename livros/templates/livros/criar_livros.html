@@ -1,0 +1,50 @@
+
+
+
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'livros/css/criar_livros.css' %}">
+{% endblock %}
+
+
+{% block main %}
+    <form class="forms" method='POST'>
+        <div class="div_forms" >
+            {% csrf_token %}
+            {{form.titulo.label_tag}}
+            {{form.titulo}}
+            {{ form.titulo.errors }}
+            
+            {{form.ano_publicacao.label_tag}}
+            {{form.ano_publicacao}}
+            {{ form.ano_publicacao.errors }}
+
+            <div class="diponibilidade" >
+                {{form.disponivel.label_tag}}
+                {{form.disponivel}}
+                {{ form.disponivel.errors }}
+            </div>
+
+             <div class="autores"> 
+                {{form.autor.label_tag}}
+                {{form.autor}}
+                {{ form.autor.errors }}
+             </div>
+            <div class="categorias"> 
+                {{form.categorias.label_tag}}
+                {{form.categorias}}
+                {{ form.categorias.errors }}
+            </div>
+        </div>
+        <button type="submit" class="botton-enviar">Cadastrar</button>
+        
+    </form>
+    <div class="div_b">
+        <a class="botton" href="{% url 'livros:listar_livros' %}"> Voltar </a>
+    </div>
+{% endblock %}
+

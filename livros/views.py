@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.views.generic import ListView, DetailView, RedirectView, CreateView
 from .models import Livro, Autor
-from .forms import Criar_Autor_Form
+from .forms import Criar_Autor_Form, Criar_Livro_Form
 from django.urls import reverse_lazy
 
 
@@ -24,6 +24,12 @@ class Listar_livros(ListView):
 
         return contexto
     
+class Criar_livros(CreateView):
+    model = Livro
+    form_class = Criar_Livro_Form
+    template_name = 'livros/criar_livros.html'
+    success_url = reverse_lazy('livros:listar_livros')
+    
 class Detalhes_autor(DetailView):
     model = Autor
     template_name = 'livros/detalhes_autor.html'
@@ -34,4 +40,3 @@ class Criar_autor(CreateView):
     form_class = Criar_Autor_Form
     template_name = 'livros/criar_autor.html'
     success_url = reverse_lazy('livros:listar_livros')
-

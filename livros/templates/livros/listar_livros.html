@@ -33,18 +33,25 @@
             </li>
         </ul>
     {% endfor %}
+    <div class="div_b">
+        <a class="botton" href="{% url 'livros:criar_livro' %}"> CADASTRAR NOVO LIVRO </a>
+    </div>
+    
+    <hr style="background-color: black; margin: 15px 0 0 0; border: none; padding: 2px">
 
     <h1 id='h1-m' >LISTANDO LIVROS</h1>
 
 
+    
+    {% for autores_livros in autores %}
+    <ul>
+        <li>{{ autores_livros.nome }}</li>
+    </ul>
+    {% endfor %}
     <div class="div_b">
         <a class="botton" href="{% url 'livros:criar_autor' %}"> CADASTRAR NOVO AUTOR </a>
     </div>
 
-    {% for autores_livros in autores %}
-        <ul>
-            <li>{{ autores_livros.nome }}</li>
-        </ul>
-    {% endfor %}
+    <hr style="background-color: black; margin: 15px 0 0 0; border: none; padding: 2px">
 
 {% endblock %}
