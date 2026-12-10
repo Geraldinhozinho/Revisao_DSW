@@ -10,6 +10,11 @@
 {% endblock %}
 
 {% block main %}
+    {% if object   %}
+        <h1 class="titulo" >EDITANDO AUTOR</h1>
+    {% else %}
+        <h1 class="titulo" >CADASTRANDO NOVO AUTOR</h1>
+    {% endif %}
 
     <form class="forms" method='POST'>
         <div class="div_forms"  >

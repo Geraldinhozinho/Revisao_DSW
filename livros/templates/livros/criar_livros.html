@@ -12,6 +12,11 @@
 
 
 {% block main %}
+    {% if object   %}
+        <h1 class="titulo" >EDITANDO LIVRO</h1>
+    {% else %}
+        <h1 class="titulo" >CADASTRANDO NOVO LIVRO</h1>
+    {% endif %}
     <form class="forms" method='POST'>
         <div class="div_forms" >
             {% csrf_token %}
