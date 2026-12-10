@@ -1,13 +1,14 @@
 from django.db import models
 from django.core.exceptions import ValidationError
 from django.utils import timezone
+from django.core.validators import MinLengthValidator
 # Create your models here.
 
 
 
 
 class Livro(models.Model):
-    titulo = models.CharField(max_length=200)
+    titulo = models.CharField(validators=[MinLengthValidator(3)] ,max_length=200)
     ano_publicacao = models.IntegerField()
     disponivel = models.BooleanField(default=True)
     
