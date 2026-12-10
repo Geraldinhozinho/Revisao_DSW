@@ -15,6 +15,7 @@
 .div_b{
     display: flex;
     align-items: center;
+    gap: 10px;
 }
 
 .botton{
@@ -24,6 +25,7 @@
     padding: 10px 60px;
     border-radius: 4px;
     margin: auto;
+    margin-bottom: 15px;
 }
 
 
@@ -31,3 +33,16 @@
     background-color: #939090e2;
 }
 
+.botton_edit{
+    background-color: #939090;
+    text-decoration: none;
+    color: #fff;
+    padding: 2px 30px;
+    border-radius: 4px;
+    margin: auto;
+}
+
+
+.botton_edit:hover{
+    background-color: #939090e2;
+}

@@ -19,9 +19,18 @@
 
     {% for livros_autor in detalhes.livros.all %}
         <ul>
-            <li>{{ livros_autor.titulo }}</li>
+            <li>{{ livros_autor.titulo }}
+                <a class="botton_edit" href="{% url 'livros:editar_livro_autor' livros_autor.pk detalhes.pk %}">EDITAR LIVRO</a>
+            </li>
+
         </ul>
     {% endfor %}
+        
+        <div class="div_b">
+            <a class="botton" href="{% url 'livros:criar_livro' %}"> CADASTRAR NOVO LIVRO </a>
+        </div>
+
+
         <div class="div_b">
             <a class="botton" href="{% url 'livros:listar_livros' %}"> Voltar </a>
         </div>

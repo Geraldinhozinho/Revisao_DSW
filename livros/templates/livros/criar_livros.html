@@ -44,9 +44,12 @@
                 {{form.categorias}}
                 {{ form.categorias.errors }}
             </div>
+            {% if object %}
+            <button type="submit" class="botton-enviar">Editar</button>
+            {% else %}
+            <button type="submit" class="botton-enviar">Cadastrar</button>
+            {% endif %}
         </div>
-        <button type="submit" class="botton-enviar">Cadastrar</button>
-        
     </form>
     <div class="div_b">
         <a class="botton" href="{% url 'livros:listar_livros' %}"> Voltar </a>

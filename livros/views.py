@@ -34,7 +34,14 @@ class Editar_livros(UpdateView):
     model = Livro
     form_class = Criar_Livro_Form
     template_name = "livros/criar_livros.html"
-    success_url = reverse_lazy("livros:listar_livros")
+    
+    def get_success_url(self):
+        autor_id = self.kwargs.get('autor_id')
+
+        if autor_id:
+            return reverse_lazy('livros:detalhes_autor', kwargs={'pk': autor_id})
+
+        return reverse_lazy('livros:listar_livros')
     
     
 class Detalhes_autor(DetailView):

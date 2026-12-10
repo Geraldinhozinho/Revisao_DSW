@@ -1,4 +1,6 @@
 from django.db import models
+from django.core.exceptions import ValidationError
+from django.utils import timezone
 # Create your models here.
 
 
@@ -17,7 +19,23 @@ class Livro(models.Model):
         verbose_name = 'Livros'
         verbose_name_plural = 'Livros'
         
+    def clean(self):
+        super.clean()
         
+        self.titulo = ' '.join(self.titulo.split())
+        
+        if len(self.titulo)<3:
+            raise ValidationError({
+                'titulo': 'O título precisa ter pelo menos 3 caracteres.'
+            })
+        
+        ano_atual = timezone.now().year
+
+        if self.ano_publicacao > ano_atual:
+            raise ValidationError({
+                'ano_publicacao': 'O ano não pode ser posterior ao ano atual.'
+            })
+    
     def __str__ (self):
         return self.titulo
     

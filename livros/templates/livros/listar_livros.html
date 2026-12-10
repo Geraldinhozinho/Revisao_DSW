@@ -20,6 +20,8 @@
             <li>
                 {% for autores_livros in meus_livros.autor.all%}
                     <a href="{% url 'livros:detalhes_autor' autores_livros.id %}">{{ autores_livros.nome }}</a>
+                    {% if not forloop.last %},
+                    {% endif %} 
                 {% endfor %}
                 
 

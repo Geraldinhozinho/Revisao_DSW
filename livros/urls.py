@@ -13,5 +13,6 @@ urlpatterns = [
     path('editar_autor/<int:pk>', Editar_autor.as_view(), name='editar_autor'),
     path('destalhes/<int:pk>',Detalhes_autor.as_view(), name='detalhes_autor'),
     path('criar_livros/', Criar_livros.as_view(), name='criar_livro'),
-    path('editar_livros/<int:pk>', Editar_livros.as_view(), name="editar_livros")
+    path('editar_livros/<int:pk>', Editar_livros.as_view(), name="editar_livros"),
+    path('editar_livros/<int:pk>/<int:autor_id>', Editar_livros.as_view(), name="editar_livro_autor")
 ]
