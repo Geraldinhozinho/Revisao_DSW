@@ -2,6 +2,7 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.utils import timezone
 from django.core.validators import MinLengthValidator
+from .validators import ano_publicacao, paginas, isbn
 # Create your models here.
 
 
@@ -9,9 +10,11 @@ from django.core.validators import MinLengthValidator
 
 class Livro(models.Model):
     titulo = models.CharField(validators=[MinLengthValidator(3)] ,max_length=200)
-    ano_publicacao = models.IntegerField()
+    ano_publicacao = models.IntegerField(validators=[ano_publicacao])
     disponivel = models.BooleanField(default=True)
-    
+    paginas = models.PositiveIntegerField( validators=[paginas])
+    isbn = models.CharField(validators=[isbn], max_length=13)
+
     autor = models.ManyToManyField('Autor', related_name= 'livros')
     categorias = models.ManyToManyField('Categoria', related_name='livros_categoria', blank=True)
      

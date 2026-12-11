@@ -34,11 +34,24 @@
                 {{ form.disponivel.errors }}
             </div>
 
+            <div class="diponibilidade" >
+                {{form.paginas.label_tag}}
+                {{form.paginas}}
+                {{ form.paginas.errors }}
+            </div>
+
+            <div class="diponibilidade" >
+                {{form.isbn.label_tag}}
+                {{form.isbn}}
+                {{ form.isbn.errors }}
+            </div>
+
              <div class="autores"> 
                 {{form.autor.label_tag}}
                 {{form.autor}}
                 {{ form.autor.errors }}
              </div>
+
             <div class="categorias"> 
                 {{form.categorias.label_tag}}
                 {{form.categorias}}
