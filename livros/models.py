@@ -12,8 +12,8 @@ class Livro(models.Model):
     titulo = models.CharField(validators=[MinLengthValidator(3)] ,max_length=200)
     ano_publicacao = models.IntegerField(validators=[ano_publicacao])
     disponivel = models.BooleanField(default=True)
-    paginas = models.PositiveIntegerField( validators=[paginas])
-    isbn = models.CharField(validators=[isbn], max_length=13)
+    paginas = models.PositiveIntegerField( validators=[paginas], null=True, blank = True)
+    isbn = models.CharField(validators=[isbn], max_length=13, null=True, blank = True)
 
     autor = models.ManyToManyField('Autor', related_name= 'livros')
     categorias = models.ManyToManyField('Categoria', related_name='livros_categoria', blank=True)
@@ -24,7 +24,7 @@ class Livro(models.Model):
         verbose_name_plural = 'Livros'
         
     def clean(self):
-        super.clean()
+        super().clean()
         
         self.titulo = ' '.join(self.titulo.split())
         
@@ -39,7 +39,13 @@ class Livro(models.Model):
             raise ValidationError({
                 'ano_publicacao': 'O ano não pode ser posterior ao ano atual.'
             })
-    
+
+        if not self.disponivel and not self.isbn:
+            raise ValidationError({
+                'isbn': 'O ISBN é obrigatório quando o livro está indisponível.'
+            })
+
+
     def __str__ (self):
         return self.titulo
     
