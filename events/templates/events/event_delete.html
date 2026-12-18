@@ -1,0 +1,12 @@
+
+<h1>Excluir evento</h1>
+
+<p>Tem certeza de que deseja excluir o evento "{{ event.title }}"?</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit">Confirmar</button>
+</form>
+
+<a href="{% url 'events:index' %}">Cancelar</a>

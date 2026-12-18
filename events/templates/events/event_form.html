@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Eventos</title>
+</head>
+<body>
+        <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div>
+            {{ form.title.label_tag }}
+            {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+
+        <div>
+            {{ form.date.label_tag }}
+            {{ form.date }}
+            {{ form.date.errors }}
+        </div>
+
+        <div>
+            {{ form.capacity.label_tag }}
+            {{ form.capacity }}
+            {{ form.capacity.errors }}
+        </div>
+
+        <div>
+            {{ form.is_online.label_tag }}
+            {{ form.is_online }}
+            {{ form.is_online.errors }}
+        </div>
+
+        <div>
+            {{ form.link.label_tag }}
+            {{ form.link }}
+            {{ form.link.errors }}
+        </div>
+
+        <div>
+            {{ form.banner.label_tag }}
+            {{ form.banner }}
+            {{ form.banner.errors }}
+        </div>
+
+        <button type="submit">Salvar evento</button>
+    </form>
+</body>
+</html>

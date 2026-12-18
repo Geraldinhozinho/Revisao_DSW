@@ -1,0 +1,24 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'livros/css/detalhes_autor.css' %}">
+{% endblock %}
+
+
+
+{% block main %}
+     {% if event.banner %}
+    <img src="{{ event.banner.url }}"
+         width="400"
+         alt="{{ event.title }}">
+{% endif %}
+    <h1 id='h1-m' >DETALHES DO EVENTO</h1>
+    <p><strong>Título:</strong> {{ event.title }}</p>
+    <p><strong>Descrição:</strong> {{ event.description }}</p>
+    <p><strong>Data:</strong> {{ event.date }}</p>
+    <p><strong>Local:</strong> {{ event.location }}</p>
+
+{% endblock %}
